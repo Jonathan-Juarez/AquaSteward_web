@@ -9,6 +9,24 @@ export interface RealTimeSensorValues {
   isLive: boolean;
 }
 
+const EMPTY_VALUES: RealTimeSensorValues = { level: 0, ph: 0, turbidity: 0, isLive: false };
+
+// Caché en memoria a nivel de módulo para conservar lecturas al cambiar de pantalla
+const sensorCache: Record<string, RealTimeSensorValues> = {};
+let isCacheListening = false;
+
+function ensureCacheListener() {
+  socketService.connect();
+  if (isCacheListening) return;
+  isCacheListening = true;
+  socketService.subscribe((deviceId, parameter, value) => {
+    const current = sensorCache[deviceId] || EMPTY_VALUES;
+    sensorCache[deviceId] = { ...current, [parameter]: value, isLive: true };
+  });
+}
+
+const getCached = (id: string, ip: string): RealTimeSensorValues => sensorCache[ip] || sensorCache[id] || EMPTY_VALUES;
+
 // Hook reactivo para sincronizar las lecturas en tiempo real de un depósito específico
 export function useDepositRealTime(deposit?: Deposit | null): RealTimeSensorValues {
   const depositId = deposit?.id || deposit?._id || '';
@@ -16,70 +34,38 @@ export function useDepositRealTime(deposit?: Deposit | null): RealTimeSensorValu
   const depositKey = `${depositId}_${depositIp}`;
 
   const [currentKey, setCurrentKey] = useState(depositKey);
-  const [sensors, setSensors] = useState<RealTimeSensorValues>({
-    level: 0,
-    ph: 0,
-    turbidity: 0,
-    isLive: false,
-  });
+  const [sensors, setSensors] = useState<RealTimeSensorValues>(() => getCached(depositId, depositIp));
 
-  // Limpia los valores en tiempo real inmediatamente al cambiar de depósito
   if (currentKey !== depositKey) {
     setCurrentKey(depositKey);
-    setSensors({ level: 0, ph: 0, turbidity: 0, isLive: false });
+    setSensors(getCached(depositId, depositIp));
   }
 
   useEffect(() => {
     if (!depositId && !depositIp) return;
-
-    socketService.connect();
+    ensureCacheListener();
     if (depositIp) socketService.subscribeTo(depositIp);
+    setSensors(getCached(depositId, depositIp));
 
-    const unsubscribe = socketService.subscribe((deviceId, parameter, value) => {
-      const match = deviceId === depositIp || deviceId === depositId;
+        return socketService.subscribe((deviceId) => {
+          if (deviceId === depositIp || deviceId === depositId) {
+            setSensors(getCached(depositId, depositIp));
+          }
+        });
+      }, [depositId, depositIp]);
 
-      if (match) {
-        setSensors((prev) => ({
-          ...prev,
-          [parameter]: value,
-          isLive: true,
-        }));
-      }
-    });
-
-    return () => {
-      unsubscribe();
-    };
-  }, [depositId, depositIp]);
-
-  return sensors;
-}
+    return sensors;
+  }
 
 // Hook para acceder al mapa global de valores en tiempo real de todos los depósitos
 export function useRealTimeData() {
-  const [realTimeData, setRealTimeData] = useState<Record<string, RealTimeSensorValues>>({});
+    const [realTimeData, setRealTimeData] = useState<Record<string, RealTimeSensorValues>>(() => ({ ...sensorCache }));
 
-  useEffect(() => {
-    socketService.connect();
+    useEffect(() => {
+      ensureCacheListener();
+      setRealTimeData({ ...sensorCache });
+      return socketService.subscribe(() => setRealTimeData({ ...sensorCache }));
+    }, []);
 
-    const unsubscribe = socketService.subscribe((deviceId, parameter, value) => {
-      setRealTimeData((prev) => {
-        const current = prev[deviceId] || { level: 0, ph: 0, turbidity: 0, isLive: false };
-        return {
-          ...prev,
-          [deviceId]: {
-            ...current,
-            [parameter]: value,
-            isLive: true,
-          },
-        };
-      });
-    });
-
-    return () => {
-      unsubscribe();
-    };
-  }, []);
-
-  return realTimeData;
-}
+    return realTimeData;
+  }
