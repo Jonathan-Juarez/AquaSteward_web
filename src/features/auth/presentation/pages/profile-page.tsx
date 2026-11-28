@@ -1,0 +1,150 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ButtonFormat } from '../../../../core/components/button-format';
+import { ContainerFormat } from '../../../../core/components/container-format';
+import { DialogFormat } from '../../../../core/components/dialog-format';
+import { SnackBarFormat } from '../../../../core/components/snack-bar-format';
+import { TextFieldFormat } from '../../../../core/components/text-field-format';
+import { AppIcon } from '../../../../core/theme/app_icon';
+import { AppValidators } from '../../../../core/utils/app_validators';
+import { useNotifications } from '../../../notification/presentation/hooks/useNotifications';
+import { useAuth } from '../hooks/useAuth';
+import styles from './profile-page.module.css';
+
+// Página de perfil de usuario con configuración de cuenta, preferencias y acceso a soporte
+export function ProfilePage() {
+  const navigate = useNavigate();
+  const { user, isLoading, error, success, updateUser, deleteUser, logout } = useAuth();
+  const { error: notifError, toggleNotifications } = useNotifications();
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState({ name: user?.name || '', lastName: user?.last_name || '' });
+  const [prefs, setPrefs] = useState({
+    notifications: localStorage.getItem('pref_notifications') !== 'false' && typeof Notification !== 'undefined' && Notification.permission === 'granted',
+    location: localStorage.getItem('pref_location') !== 'false',
+  });
+  const [confirmAction, setConfirmAction] = useState<'logout' | 'delete' | null>(null);
+  const [feedback, setFeedback] = useState('');
+
+  useEffect(() => { if (user) setForm({ name: user.name || '', lastName: user.last_name || '' }); }, [user]);
+
+  const initials = `${form.name[0] || ''}${form.lastName[0] || ''}`.toUpperCase() || 'U';
+  const hasChanges = form.name.trim() !== (user?.name || '') || form.lastName.trim() !== (user?.last_name || '');
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const id = user?.id || (user as { _id?: string })?._id;
+    if (!id || !form.name.trim()) return;
+    if (await updateUser({ id, name: form.name.trim(), last_name: form.lastName.trim() })) { setFeedback('Perfil actualizado correctamente.'); setEditing(false); }
+  };
+
+  const handleToggleNotif = async (checked: boolean) => {
+    if (await toggleNotifications(checked)) {
+      setPrefs((p) => ({ ...p, notifications: checked }));
+      setFeedback(checked ? 'Notificaciones activadas.' : 'Notificaciones desactivadas.');
+    }
+  };
+
+  const handleToggleLocation = (checked: boolean) => {
+    if (!checked) {
+      localStorage.setItem('pref_location', 'false');
+      setPrefs((p) => ({ ...p, location: false }));
+      return setFeedback('Acceso a ubicación desactivado.');
+    }
+    if (!navigator.geolocation) return setFeedback('Geolocalización no disponible en este navegador.');
+    navigator.geolocation.getCurrentPosition(
+      () => { localStorage.setItem('pref_location', 'true'); setPrefs((p) => ({ ...p, location: true })); setFeedback('Acceso a ubicación activado.'); },
+      () => { localStorage.setItem('pref_location', 'false'); setPrefs((p) => ({ ...p, location: false })); setFeedback('Permiso de ubicación bloqueado en el navegador.'); },
+    );
+  };
+
+  const handleConfirmAction = async () => {
+    if (confirmAction === 'logout') {
+      await toggleNotifications(false);
+      logout();
+      navigate('/');
+    } else if (confirmAction === 'delete' && user?.email && await deleteUser(user.email)) {
+      navigate('/');
+    }
+    setConfirmAction(null);
+  };
+
+  const accountItems = [
+    { label: 'Cambiar contraseña', icon: <AppIcon.lockKey />, onClick: () => navigate('/forgot-password') },
+    { label: 'Cerrar sesión', icon: <AppIcon.logout />, onClick: () => setConfirmAction('logout') },
+    { label: 'Eliminar cuenta', icon: <AppIcon.deleteAccount />, onClick: () => setConfirmAction('delete') },
+  ];
+
+  const preferenceItems = [
+    { label: 'Notificaciones', icon: <AppIcon.notification />, checked: prefs.notifications, onChange: handleToggleNotif },
+    { label: 'Ubicación', icon: <AppIcon.location />, checked: prefs.location, onChange: handleToggleLocation },
+  ];
+
+  return (
+    <section>
+      <header className="page-header"><h2>Perfil</h2><p>Tu cuenta, seguridad y preferencias</p></header>
+      <SnackBarFormat message={error || notifError || feedback || success} type={error || notifError ? 'error' : 'success'} />
+
+      <div className="col-gap">
+        <ContainerFormat variant="primary">
+          <div className={styles.profileCard}>
+            <div className={styles.profileIdentity}>
+              <div className={styles.avatar}>{initials}</div>
+              <div><h3>{user?.name} {user?.last_name}</h3><p className={styles.emailText}>{user?.email}</p></div>
+            </div>
+            <ButtonFormat variant="secondary" onClick={() => setEditing((v) => !v)}>{editing ? 'Cancelar' : 'Editar nombre'}</ButtonFormat>
+          </div>
+
+          {editing && (
+            <form onSubmit={handleSave} className={`col-gap ${styles.editForm}`}>
+              <div className={styles.gridTwo}>
+                <TextFieldFormat label="Nombre" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} validator={AppValidators.validateRequired} required />
+                <TextFieldFormat label="Apellido" value={form.lastName} onChange={(e) => setForm((f) => ({ ...f, lastName: e.target.value }))} />
+              </div>
+              <div className="row-end"><ButtonFormat type="submit" variant="primary" isLoading={isLoading} disabled={!hasChanges || isLoading}>Guardar cambios</ButtonFormat></div>
+            </form>
+          )}
+        </ContainerFormat>
+
+        <div className={styles.layout}>
+          <ContainerFormat variant="primary">
+            <h3 className="mb-20">Configuración de Cuenta</h3>
+            {accountItems.map((item) => (
+              <button key={item.label} type="button" className={styles.menuItem} onClick={item.onClick}>
+                <span className={styles.menuLeft}>{item.icon} {item.label}</span>
+                <AppIcon.arrowRight />
+              </button>
+            ))}
+          </ContainerFormat>
+
+          <ContainerFormat variant="primary">
+            <h3 className="mb-20">Preferencias y Soporte</h3>
+            {preferenceItems.map((pref) => (
+              <label key={pref.label} className={styles.menuItem}>
+                <span className={styles.menuLeft}>{pref.icon} {pref.label}</span>
+                <input type="checkbox" className={styles.switch} checked={pref.checked} onChange={(e) => pref.onChange(e.target.checked)} />
+              </label>
+            ))}
+            <button type="button" className={styles.menuItem} onClick={() => navigate('/support')}>
+              <span className={styles.menuLeft}><AppIcon.settings /> Centro de ayuda y soporte</span>
+              <AppIcon.arrowRight />
+            </button>
+          </ContainerFormat>
+        </div>
+      </div>
+
+      <DialogFormat
+        open={confirmAction !== null}
+        title={confirmAction === 'delete' ? 'Eliminar cuenta' : 'Cerrar sesión'}
+        message={confirmAction === 'delete' ? '¿Seguro que deseas eliminar tu cuenta permanentemente? Se borrarán tu perfil y acceso a los depósitos.' : '¿Deseas cerrar tu sesión actual en este dispositivo?'}
+        confirmLabel={confirmAction === 'delete' ? 'Eliminar cuenta' : 'Cerrar sesión'}
+        danger={confirmAction === 'delete'}
+        isLoading={isLoading}
+        icon={confirmAction === 'delete' ? <AppIcon.deleteAccount /> : <AppIcon.logout />}
+        onConfirm={handleConfirmAction}
+        onCancel={() => setConfirmAction(null)}
+      />
+    </section>
+  );
+}
+
+export default ProfilePage;
