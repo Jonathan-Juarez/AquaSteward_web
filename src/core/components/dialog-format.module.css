@@ -1,0 +1,40 @@
+/* Fondo difuminado y tarjeta centrada para diálogos de confirmación */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background-color: #0f172a4d;
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 44px #0f172a2e;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconBoxDanger {
+  background-color: #fee2e2;
+  color: var(--color-error);
+}

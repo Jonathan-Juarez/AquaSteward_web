@@ -1,0 +1,347 @@
+/* Variables de diseño del proyecto (Design Tokens) */
+:root {
+  /* Tipografía */
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', var(--font-family);
+
+  /* Fondos y Contenedores */
+  --color-background: #F5F5F5;
+  --color-white: #FFFFFF;
+  --color-container: #FFFFFF;
+  --color-container-contrast: #E2E8F0;
+
+  /* Colores Principales (Regla 60-30-10: 30% estructural #173B67, 10% acento #1D6FD6) */
+  --color-primary: #173B67;
+  --color-primary-hover: #1E4B82;
+  --color-accent: #1D6FD6;
+  --color-accent-light: #EBF4FF;
+
+  /* Tipografía y Textos */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-inactive: #0000001f;
+  --color-text-white: #FFFFFF;
+
+  /* Parámetros de Calidad del Agua */
+  --color-parameter-aqua: #4A90E2;
+  --color-parameter-turbidity: #00B8D4;
+  --color-parameter-ph: #A66DD4;
+
+  /* Estados y Alertas */
+  --color-error: #EF4444;
+  --color-success: #016475;
+  --color-warning: #F59E0B;
+
+  /* Bordes y Sombras */
+  --color-border: #E6ECF2;
+  --color-border-focus: #1D6FD6;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /*
+   * RESPONSIVIDAD:
+   * Base (desde 320px): Celulares compactos (estilo por defecto, mobile-first)
+   * Tablet:  @media (min-width: 700px)
+   * Desktop: @media (min-width: 960px)
+   */
+  --card-padding: 20px;
+}
+
+/* Reset y estilos base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Tipografía general */
+
+/* Centra textos y separa las secciones. */
+.section-center {
+  padding-top: 50px;
+  padding-bottom: 20px;
+  text-align: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Notas inferiores */
+.footerNote {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+
+/* Landing, el tamaño más grande con escala fluida */
+h1 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 8px 0 14px;
+  line-height: 1.15;
+}
+
+/* Títulos */
+h2 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-size: clamp(24px, 3.2vw, 34px);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+/* Subtítulos */
+h3 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Para textos del cuerpo consistentes en toda la app */
+p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+h3 + p,
+h4 + p {
+  margin-top: 6px;
+}
+
+
+/* Encabezado estándar para páginas del panel interno */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Indicador de estado (Badge) para dispositivos y conexiones */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-light);
+}
+
+.status-online {
+  color: var(--color-success);
+}
+
+.status-offline {
+  color: var(--color-text-secondary);
+  background-color: var(--color-container-contrast);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Utilidades globales de distribución y alineación */
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.row-gap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+
+.col-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Formularios de autenticación */
+.form-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.form-header h2 {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-content-horizontal {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+/* Tablas estándar de la aplicación */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.app-table th {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.app-table td {
+  padding: 16px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.app-table th:first-child,
+.app-table td:first-child {
+  padding-left: 0;
+}
+
+.app-table th:last-child,
+.app-table td:last-child {
+  padding-right: 0;
+}
+
+.table-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.table-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.table-header-actions p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.row-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mb-24 {
+  margin-bottom: 24px;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.app-select {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.app-select:focus {
+  border-color: var(--color-border-focus);
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  accent-color: var(--color-accent);
+}

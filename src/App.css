@@ -1,0 +1,49 @@
+/* Layout global de la aplicación (Shell y Contenedor Principal) */
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+.page-content {
+  flex: 1;
+  width: 100%;
+  padding: 32px clamp(16px, 4vw, 48px);
+}
+
+/* Layout con barra lateral para la sección interna */
+.app-dashboard-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Adaptación para pantallas móviles */
+@media (max-width: 700px) {
+  .app-dashboard-shell {
+    flex-direction: column;
+  }
+
+  .dashboard-content {
+    height: auto;
+    min-height: 100vh;
+    padding: 16px;
+    padding-bottom: 80px;
+  }
+}

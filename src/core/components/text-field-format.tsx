@@ -1,0 +1,56 @@
+import React, { useState } from 'react';
+import styles from './text-field-format.module.css';
+
+export interface TextFieldFormatProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
+  label?: string;
+  helperText?: string;
+  multiline?: boolean;
+  rows?: number;
+  validator?: (value?: string | null) => string | null;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+}
+
+// Campo de entrada estándar reutilizable con validación integrada y soporte multilínea
+export function TextFieldFormat({ label, helperText, multiline = false, rows = 4, validator, value = "", onChange, maxLength, className, ...rest }: TextFieldFormatProps) {
+  const [error, setError] = useState<string | null>(null);
+  const validationError = validator ? validator(String(value)) : null;
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (validator) { setError(validator(e.target.value)) }
+    onChange?.(e);
+    if (!multiline && maxLength === 1 && e.target.value) {
+      const inputs = Array.from(e.target.form?.querySelectorAll("input") || []);
+      inputs[inputs.indexOf(e.target as HTMLInputElement) + 1]?.focus();
+    }
+  };
+
+  const handleInvalid = (e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    e.preventDefault();
+    if (validator) { setError(validationError) }
+  };
+
+  return (
+    <div className={`${styles.wrapper} ${error ? styles.hasError : ""} ${className || ""}`.trim()}>
+      {label && <label className={styles.label}>{label}</label>}
+      <div className={styles.inputContainer}>
+        {multiline ? (
+          <textarea
+            ref={(el) => el?.setCustomValidity(validationError || "")}
+            rows={rows}
+            value={value}
+            maxLength={maxLength}
+            placeholder={rest.placeholder}
+            required={rest.required}
+            disabled={rest.disabled}
+            onChange={handleChange}
+            onInvalid={handleInvalid}
+            className={`${styles.input} ${styles.textarea}`}
+          />
+        ) : (
+          <input ref={(el) => el?.setCustomValidity(validationError || "")} value={value} maxLength={maxLength} onChange={handleChange} onInvalid={handleInvalid} className={`${styles.input} ${maxLength === 1 ? styles.singleChar : ""}`.trim()} {...rest} />
+        )}
+      </div>
+      {error ? <p className={styles.errorText}>{error}</p> : helperText && <p className={styles.helperText}>{helperText}</p>}
+    </div>
+  );
+}

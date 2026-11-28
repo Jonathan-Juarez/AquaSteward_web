@@ -1,0 +1,111 @@
+/* Estilo base de los botones reutilizables */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Tamaño grande para botones principales de llamadas a la acción */
+.lg {
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+/* Estado deshabilitado o de carga */
+.button:disabled,
+.button.loading {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Botón primario azul */
+.primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* Botón secundario en blanco con borde estándar */
+.secondary {
+  background-color: var(--color-white);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--color-accent-light);
+  border-color: var(--color-accent);
+}
+
+/* Botón con borde y fondo transparente */
+.outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+
+.outline:hover:not(:disabled) {
+  background-color: var(--color-background);
+  border-color: var(--color-primary);
+}
+
+/* Botón plano sin borde */
+.ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--color-container-contrast);
+  color: var(--color-text-primary);
+}
+
+/* Botón solo icono compacto */
+.icon {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  border-color: transparent;
+}
+
+.icon:hover:not(:disabled) {
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+}
+
+/* Botón destructivo para confirmaciones irreversibles */
+.danger {
+  background-color: var(--color-error);
+  color: var(--color-white);
+  border-color: var(--color-error);
+}
+
+.danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* Expande el botón a todo el ancho del contenedor padre */
+.fullWidth {
+  width: 100%;
+}
