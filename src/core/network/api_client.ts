@@ -1,7 +1,5 @@
 import { authStorage } from "../storage/auth_storage";
 
-export const BASE_API_URL: string = import.meta.env.VITE_API_URL || "";
-
 export interface RequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
   token?: string | null;
@@ -68,7 +66,6 @@ export async function request<T>(
   endpoint: string,
   options?: RequestOptions
 ): Promise<T> {
-  const url = endpoint.startsWith("http") ? endpoint : `${BASE_API_URL}${endpoint}`;
   const defaultHeaders = header(options?.token);
   const customHeaders = (options?.headers as Record<string, string>) || {};
 
@@ -77,28 +74,28 @@ export async function request<T>(
     ...customHeaders,
   };
 
-  const res = await fetch(url, {
-    ...options,
-    method,
-    headers,
-    body: options?.body !== undefined ? JSON.stringify(options.body) : undefined,
-  });
+    const res = await fetch(endpoint, {
+      ...options,
+      method,
+      headers,
+      body: options?.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
 
-  return procesarRespuesta<T>(res);
-}
+    return procesarRespuesta<T>(res);
+  }
 
 // Cliente HTTP centralizado basado en fetch nativo.
 export const apiClient = {
-  headers: header,
-  request,
-  get: <T>(endpoint: string, options?: Omit<RequestOptions, "body">): Promise<T> =>
-    request<T>("GET", endpoint, options),
-  post: <T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> =>
-    request<T>("POST", endpoint, { ...options, body }),
-  put: <T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> =>
-    request<T>("PUT", endpoint, { ...options, body }),
-  patch: <T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> =>
-    request<T>("PATCH", endpoint, { ...options, body }),
-  delete: <T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> =>
-    request<T>("DELETE", endpoint, { ...options, body }),
-};
+    headers: header,
+    request,
+    get: <T>(endpoint: string, options?: Omit<RequestOptions, "body">): Promise<T> =>
+      request<T>("GET", endpoint, options),
+    post: <T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> =>
+      request<T>("POST", endpoint, { ...options, body }),
+    put: <T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> =>
+      request<T>("PUT", endpoint, { ...options, body }),
+    patch: <T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> =>
+      request<T>("PATCH", endpoint, { ...options, body }),
+    delete: <T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> =>
+      request<T>("DELETE", endpoint, { ...options, body }),
+  };
