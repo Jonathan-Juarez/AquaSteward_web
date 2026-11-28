@@ -35,7 +35,7 @@ const s = StyleSheet.create({
   section: { fontSize: 11, fontFamily: 'Helvetica-Bold', color: '#4A90E2', marginBottom: 6 },
   chartBlock: { marginBottom: 8 },
   chartLabel: { fontSize: 9, fontFamily: 'Helvetica-Bold', marginBottom: 2 },
-  chartImg: { width: 480, height: 145, alignSelf: 'center' },
+  chartImg: { width: 490, height: 152, objectFit: 'contain', alignSelf: 'center' },
   complianceBox: { padding: 10, backgroundColor: '#F9FAFB', borderRadius: 6, borderWidth: 1, borderColor: '#CBD5E1' },
   row: { flexDirection: 'row', alignItems: 'center', marginVertical: 3 },
   complianceName: { width: 120, fontFamily: 'Helvetica-Bold' },
