@@ -1,0 +1,171 @@
+/* Cuadrícula de Inicio */
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Fila de controles superior */
+.topBar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.selectorGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Filas de contenido */
+.overviewRow,
+.detailsRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Distribución de la tarjeta de métricas responsiva */
+.metricsDisplay {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+}
+
+.statusHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.tankColumn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.parametersGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Tablet (>= 600px): 2 columnas con parámetros alineados verticalmente */
+@media (min-width: 600px) {
+  .metricsDisplay {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "header header"
+      "tank params";
+    gap: 16px 28px;
+    align-items: center;
+  }
+
+  .statusHeader {
+    grid-area: header;
+  }
+
+  .tankColumn {
+    grid-area: tank;
+    height: 100%;
+  }
+
+  .parametersGroup {
+    grid-area: params;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    height: 100%;
+  }
+}
+
+.parameterItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.parameterItem p {
+  font-size: 13px;
+}
+
+.parameterIconBox {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chartContainerLoading {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 270px;
+  display: flex;
+}
+
+/* Bloques de información limpia sin exceso de líneas divisorias */
+.infoGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.infoGroup:first-child {
+  margin-top: 12px;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.infoRow span:last-child {
+  color: var(--color-text-primary);
+}
+
+/* Breakpoint Desktop */
+@media (min-width: 960px) {
+  .topBar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .parametersGroup {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .overviewRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .detailsRow {
+    grid-template-columns: 1.4fr 0.6fr;
+  }
+}
