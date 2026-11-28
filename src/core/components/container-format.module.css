@@ -7,9 +7,9 @@
   padding: var(--card-padding);
 }
 
-/* Variante principal con fondo de contenedor blanco y elevación ambiental sutil */
+/* Variante principal con fondo de contenedor y elevación ambiental sutil */
 .primary {
-  background-color: var(--color-white);
+  background-color: var(--color-container);
   box-shadow: 0 1px 2px #0f172a08, 0 4px 12px #0f172a06;
 }
 

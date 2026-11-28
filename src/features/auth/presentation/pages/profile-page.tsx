@@ -19,6 +19,7 @@ export function ProfilePage() {
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({ name: user?.name || '', lastName: user?.last_name || '' });
   const [prefs, setPrefs] = useState({
+    darkMode: document.documentElement.dataset.theme === 'dark',
     notifications: localStorage.getItem('pref_notifications') !== 'false' && typeof Notification !== 'undefined' && Notification.permission === 'granted',
     location: localStorage.getItem('pref_location') !== 'false',
   });
@@ -74,7 +75,15 @@ export function ProfilePage() {
     { label: 'Eliminar cuenta', icon: <AppIcon.deleteAccount />, onClick: () => setConfirmAction('delete') },
   ];
 
+  const handleToggleDark = (checked: boolean) => {
+    const theme = checked ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('pref_theme', theme);
+    setPrefs((p) => ({ ...p, darkMode: checked }));
+  };
+
   const preferenceItems = [
+    { label: 'Modo oscuro', icon: <AppIcon.visibility />, checked: prefs.darkMode, onChange: handleToggleDark },
     { label: 'Notificaciones', icon: <AppIcon.notification />, checked: prefs.notifications, onChange: handleToggleNotif },
     { label: 'Ubicación', icon: <AppIcon.location />, checked: prefs.location, onChange: handleToggleLocation },
   ];
@@ -117,19 +126,28 @@ export function ProfilePage() {
           </ContainerFormat>
 
           <ContainerFormat variant="primary">
-            <h3 className="mb-20">Preferencias y Soporte</h3>
+            <h3 className="mb-20">Preferencias</h3>
             {preferenceItems.map((pref) => (
               <label key={pref.label} className={styles.menuItem}>
                 <span className={styles.menuLeft}>{pref.icon} {pref.label}</span>
                 <input type="checkbox" className={styles.switch} checked={pref.checked} onChange={(e) => pref.onChange(e.target.checked)} />
               </label>
             ))}
-            <button type="button" className={styles.menuItem} onClick={() => navigate('/support')}>
-              <span className={styles.menuLeft}><AppIcon.settings /> Centro de ayuda y soporte</span>
-              <AppIcon.arrowRight />
-            </button>
           </ContainerFormat>
         </div>
+
+        <ContainerFormat variant="primary">
+          <div className={styles.profileCard}>
+            <div className={styles.profileIdentity}>
+              <div className={styles.avatar}><AppIcon.email color="var(--color-white)" /></div>
+              <div>
+                <h3>¿Necesitas ayuda con tus depósitos o tu kit?</h3>
+                <p>Consulta las preguntas frecuentes, revisa el manual de usuario o escríbenos directamente para apoyarte.</p>
+              </div>
+            </div>
+            <ButtonFormat variant="primary" onClick={() => navigate('/support')}>Hablemos</ButtonFormat>
+          </div>
+        </ContainerFormat>
       </div>
 
       <DialogFormat

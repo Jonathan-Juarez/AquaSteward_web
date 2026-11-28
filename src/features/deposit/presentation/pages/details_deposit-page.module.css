@@ -56,8 +56,8 @@
 }
 
 .sensorActiveLevel { border-color: var(--color-parameter-aqua); background-color: var(--color-accent-light); color: var(--color-text-primary); }
-.sensorActivePh { border-color: var(--color-parameter-ph); background-color: #f5effc; color: var(--color-text-primary); }
-.sensorActiveTurbidity { border-color: var(--color-parameter-turbidity); background-color: #ecfeff; color: var(--color-text-primary); }
+.sensorActivePh { border-color: var(--color-parameter-ph); background-color: var(--color-accent-light); color: var(--color-text-primary); }
+.sensorActiveTurbidity { border-color: var(--color-parameter-turbidity); background-color: var(--color-accent-light); color: var(--color-text-primary); }
 
 .sensorRow {
     display: flex;
@@ -137,5 +137,5 @@
     font-weight: 600;
     text-align: center;
     color: var(--color-text-primary);
-    background: var(--color-white);
+    background: var(--color-container);
 }

@@ -131,47 +131,46 @@ export function TankFormat({
             </g>
 
             {/* Relieves sutiles del contorno */}
-                <g fill="none" stroke="var(--color-parameter-aqua)" strokeOpacity="0.22" strokeWidth="1.5">
-                    <path d="M77 77 Q77 52 170 52 Q263 52 263 77 L275 281 Q275 310 170 310 Q65 310 65 281 Z" />
-                    <path d="M73 119 Q170 138 267 119 M71 164 Q170 183 269 164 M68 209 Q170 228 272 209 M66 254 Q170 273 274 254" />
-                </g>
+            <g fill="none" stroke="var(--color-parameter-aqua)" strokeOpacity="0.22" strokeWidth="1.5">
+                <path d="M77 77 Q77 52 170 52 Q263 52 263 77 L275 281 Q275 310 170 310 Q65 310 65 281 Z" />
+                <path d="M73 119 Q170 138 267 119 M71 164 Q170 183 269 164 M68 209 Q170 228 272 209 M66 254 Q170 273 274 254" />
+            </g>
 
-                {/* Reflejos de luz de cristal */}
-                <g fill="none" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1">
-                    <path d="M73 121 Q170 140 267 121 M71 166 Q170 185 269 166 M68 211 Q170 230 272 211 M66 256 Q170 275 274 256" />
-                </g>
+            {/* Reflejos de luz de cristal */}
+            <g fill="none" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1">
+                <path d="M73 121 Q170 140 267 121 M71 166 Q170 185 269 166 M68 211 Q170 230 272 211 M66 256 Q170 275 274 256" />
+            </g>
 
-                {/* Tapa y cuello estilizado */}
-                <ellipse cx="170" cy="69" rx="93" ry="17" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="1.5" />
-                <path d="M129 51 L129 40 Q170 28 211 40 L211 51 Q170 63 129 51" fill="#1E293B" />
-                <ellipse cx="170" cy="40" rx="41" ry="8" fill="#334155" />
+            {/* Tapa y cuello estilizado */}
+            <path d="M129 55 L129 40 Q170 28 211 40 L211 55 Q170 65 129 55" fill="#1E293B" />
+            <ellipse cx="170" cy="40" rx="41" ry="8" fill="#334155" />
 
-                {/* Reflejo vertical suave */}
-                <path d="M88 95 L82 270" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="5" strokeLinecap="round" />
+            {/* Reflejo vertical suave */}
+            <path d="M88 95 L82 270" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="5" strokeLinecap="round" />
 
-                {/* Píldora moderna indicadora de porcentaje */}
-                <rect
-                    x="90"
-                    y="158"
-                    width="160"
-                    height="54"
-                    rx="20"
-                    fill="#0F172A"
-                    fillOpacity="0.82"
-                    stroke="rgba(255, 255, 255, 0.2)"
-                    strokeWidth="1"
-                />
-                <text
-                    x="170"
-                    y="198"
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontSize="38"
-                    fontWeight="700"
-                    letterSpacing="0.5"
-                >
-                    {Math.round(porcentaje)} %
-                </text>
+            {/* Píldora moderna indicadora de porcentaje */}
+            <rect
+                x="90"
+                y="158"
+                width="160"
+                height="54"
+                rx="20"
+                fill="#0F172A"
+                fillOpacity="0.82"
+                stroke="rgba(255, 255, 255, 0.2)"
+                strokeWidth="1"
+            />
+            <text
+                x="170"
+                y="198"
+                textAnchor="middle"
+                fill="#FFFFFF"
+                fontSize="38"
+                fontWeight="700"
+                letterSpacing="0.5"
+            >
+                {Math.round(porcentaje)} %
+            </text>
         </svg>
     );
 

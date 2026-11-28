@@ -48,6 +48,20 @@
   --card-padding: 20px;
 }
 
+/* Paleta Modo Oscuro sincronizada fielmente con AppColor de la app móvil */
+:root[data-theme="dark"] {
+  --color-background: #010915;
+  --color-container: #111A27;
+  --color-container-contrast: #1E3A5F;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #94A3B8;
+  --color-inactive: #FFFFFF3D;
+  --color-border: #1E3A5F;
+  --color-accent-light: #1E3A5F66;
+  --color-success: #2DD4BF;
+  color-scheme: dark;
+}
+
 /* Reset y estilos base */
 * {
   box-sizing: border-box;
@@ -333,7 +347,7 @@ img {
     padding: 8px 12px;
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
-    background-color: var(--color-white);
+    background-color: var(--color-container);
     color: var(--color-text-primary);
     font-size: 14px;
     outline: none;

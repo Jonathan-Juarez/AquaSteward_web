@@ -62,14 +62,14 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  color: var(--color-container-contrast);
+  color: #ffffffa6;
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
   width: 100%;
 }
 
 .navItem:hover {
-  background-color: #ffffff14;
+  background-color: #ffffff1a;
   color: var(--color-white);
 }
 
