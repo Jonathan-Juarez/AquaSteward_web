@@ -28,6 +28,14 @@ export function TextFieldFormat({ label, helperText, multiline = false, rows = 4
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (maxLength === 1 && e.key === "Backspace" && !value) {
+      const inputs = Array.from(e.currentTarget.form?.querySelectorAll("input") || []);
+      inputs[inputs.indexOf(e.currentTarget) - 1]?.focus();
+    }
+    rest.onKeyDown?.(e);
+  };
+
   const handleInvalid = (e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     e.preventDefault();
     if (validator) { setError(validationError) }
@@ -52,16 +60,16 @@ export function TextFieldFormat({ label, helperText, multiline = false, rows = 4
           />
         ) : (
           <>
-            <input ref={(el) => el?.setCustomValidity(validationError || "")} type={isPassword && showPassword ? 'text' : type} value={value} maxLength={maxLength} onChange={handleChange} onInvalid={handleInvalid} className={`${styles.input} ${maxLength === 1 ? styles.singleChar : ""}`.trim()} {...rest} />
+            <input ref={(el) => el?.setCustomValidity(validationError || "")} type={isPassword && showPassword ? 'text' : type} value={value} maxLength={maxLength} onChange={handleChange} onInvalid={handleInvalid} onKeyDown={handleKeyDown} onFocus={(e) => { if (maxLength === 1) e.target.select(); rest.onFocus?.(e); }} className={`${styles.input} ${maxLength === 1 ? styles.singleChar : ""}`.trim()} {...rest} />
             {isPassword && (
-                <ButtonFormat type="button" variant="icon" onClick={() => setShowPassword((v) => !v)} tabIndex={-1} aria-label="Mostrar u ocultar contraseña">
-                  {showPassword ? <AppIcon.visibilityOff /> : <AppIcon.visibility />}
+              <ButtonFormat type="button" variant="icon" onClick={() => setShowPassword((v) => !v)} tabIndex={-1} aria-label="Mostrar u ocultar contraseña">
+                {showPassword ? <AppIcon.visibilityOff /> : <AppIcon.visibility />}
               </ButtonFormat>
             )}
-      </>
-          )}
-    </div>
-        { error ? <p className={styles.errorText}>{error}</p> : helperText && <p className={styles.helperText}>{helperText}</p> }
-      </div >
-    );
+          </>
+        )}
+      </div>
+      {error ? <p className={styles.errorText}>{error}</p> : helperText && <p className={styles.helperText}>{helperText}</p>}
+    </div >
+  );
 }
