@@ -27,6 +27,12 @@ function ensureCacheListener() {
 
 const getCached = (id: string, ip: string): RealTimeSensorValues => sensorCache[ip] || sensorCache[id] || EMPTY_VALUES;
 
+// Limpia el caché en memoria y desconecta el socket al cerrar o expirar sesión
+export function clearRealTimeCache() {
+  Object.keys(sensorCache).forEach((k) => delete sensorCache[k]);
+  socketService.disconnect();
+}
+
 // Hook reactivo para sincronizar las lecturas en tiempo real de un depósito específico
 export function useDepositRealTime(deposit?: Deposit | null): RealTimeSensorValues {
   const depositId = deposit?.id || deposit?._id || '';

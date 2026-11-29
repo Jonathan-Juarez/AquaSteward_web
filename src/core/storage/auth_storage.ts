@@ -21,8 +21,8 @@ export const authStorage = {
     try {
       const raw = localStorage.getItem(USER_KEY);
       return raw ? (JSON.parse(raw) as T) : null;
-  } catch { return null }
-},
+    } catch { return null }
+  },
 
   // Guarda el usuario en formato JSON en localStorage
   setUser<T>(user: T): void {
@@ -30,30 +30,30 @@ export const authStorage = {
     catch { /* localStorage no disponible */ }
   },
 
-    // Limpia toda la sesión activa
-    clearSession(): void {
-      try {
-        localStorage.removeItem(TOKEN_KEY);
-        localStorage.removeItem(USER_KEY);
+  // Limpia toda la sesión activa
+  clearSession(): void {
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
     } catch { /* localStorage no disponible */ }
   },
 
-// Notifica globalmente que la sesión ha expirado (por ejemplo, tras un error 401)
-notifySessionExpired(message ?: string): void {
-  this.clearSession();
-  if(typeof window !== "undefined") {
-  window.dispatchEvent(new CustomEvent(SESSION_EXPIRED_EVENT, { detail: { message: message || "Tu sesión ha expirado. Por favor, inicia sesión nuevamente." } }));
-}
+  // Notifica globalmente que la sesión ha expirado (por ejemplo, tras un error 401)
+  notifySessionExpired(message?: string): void {
+    this.clearSession();
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent(SESSION_EXPIRED_EVENT, { detail: { message: message || "Tu sesión ha expirado. Por favor, inicia sesión nuevamente." } }));
+    }
   },
 
-// Se suscribe al evento de expiración de sesión
-onSessionExpired(callback: (message: string) => void): () => void {
-  if(typeof window === "undefined") return () => { };
-const handler = (e: Event) => {
-  const customEvent = e as CustomEvent<{ message: string }>;
-  callback(customEvent.detail?.message || "Tu sesión ha expirado.");
-};
-window.addEventListener(SESSION_EXPIRED_EVENT, handler);
-return () => window.removeEventListener(SESSION_EXPIRED_EVENT, handler);
+  // Se suscribe al evento de expiración de sesión
+  onSessionExpired(callback: (message: string) => void): () => void {
+    if (typeof window === "undefined") return () => { };
+    const handler = (e: Event) => {
+      const customEvent = e as CustomEvent<{ message: string }>;
+      callback(customEvent.detail?.message || "Tu sesión ha expirado.");
+    };
+    window.addEventListener(SESSION_EXPIRED_EVENT, handler);
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, handler);
   },
 };

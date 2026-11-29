@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { authStorage } from '../../../../core/storage/auth_storage';
+import { clearRealTimeCache } from '../../../deposit/presentation/hooks/useDepositRealTime';
 import { AuthRepositoryImpl } from '../../data/repositories/auth.repository.impl';
 import type { RestorePasswordDto, SignInDto, UpdateUserDto } from '../../data/models/auth.dto';
 import type { User } from '../../domain/entities/auth.entity';
@@ -22,7 +23,7 @@ export function useAuth() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  useEffect(() => authStorage.onSessionExpired(() => setUser(null)), []);
+  useEffect(() => authStorage.onSessionExpired(() => { clearRealTimeCache(); setUser(null); }), []);
 
   // Ejecuta una acción asíncrona centralizando el estado de carga y errores
   const execute = async (action: () => Promise<void>): Promise<boolean> => {
@@ -72,11 +73,13 @@ export function useAuth() {
 
   const deleteUser = (email: string) => execute(async () => {
     await authUseCases.deleteUser(email);
+    clearRealTimeCache();
     setUser(null);
   });
 
   const logout = () => {
     authUseCases.logout();
+    clearRealTimeCache();
     setUser(null);
   };
 
