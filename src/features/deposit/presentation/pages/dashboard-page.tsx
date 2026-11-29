@@ -40,7 +40,7 @@ export function DashboardPage() {
   const turbiditySensor = findSensor('TS300B');
 
   const parameters = [
-    { label: 'Volumen', icon: <AppIcon.waterDrop />, value: isLive && currentDeposit?.capacity ? `${((currentDeposit.capacity * realTime.level) / 100).toFixed(1)} / ${currentDeposit.capacity} L` : '-- L' },
+    { label: 'Volumen', icon: <AppIcon.waterDrop color="#4A90E2" />, value: isLive && currentDeposit?.capacity ? `${((currentDeposit.capacity * realTime.level) / 100).toFixed(1)} / ${currentDeposit.capacity} L` : '-- L' },
     { label: 'Acidez / alcalinidad', icon: <AppIcon.ph />, value: isLive && realTime.ph > 0 ? `${realTime.ph} pH` : '-- pH' },
     { label: 'Turbidez', icon: <AppIcon.water />, value: isLive && realTime.turbidity > 0 ? `${realTime.turbidity} NTU` : '-- NTU' },
   ];

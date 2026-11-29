@@ -9,7 +9,7 @@ export interface IconProps {
 // Iconos centralizados del sistema usando HugeIcons
 export const AppIcon = {
   // Parámetros y calidad del agua con sus colores específicos
-  waterDrop: ({ color = "#4A90E2", className }: IconProps = {}) => (
+  waterDrop: ({ color, className }: IconProps = {}) => (
     <HugeiconsIcon icon={DropletIcon} size={26} color={color} className={className} />
   ),
   water: ({ color = "#00B8D4", className }: IconProps = {}) => (

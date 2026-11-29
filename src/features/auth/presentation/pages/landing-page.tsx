@@ -8,7 +8,7 @@ import styles from './landing-page.module.css';
 // Lista de características principales seleccionadas de la aplicación
 const features = [
     { title: 'Gestión de depósitos', description: 'Definición de dimensiones y ubicación del depósito, y umbrales por sensor.', icon: <AppIcon.deposit /> },
-    { title: 'Monitoreo en tiempo real', description: 'Visualización continua de nivel, pH y turbidez.', icon: <AppIcon.waterDrop color="var(--color-primary)" /> },
+    { title: 'Monitoreo en tiempo real', description: 'Visualización continua de nivel, pH y turbidez.', icon: <AppIcon.waterDrop /> },
     { title: 'Historial de lecturas', description: 'Registro diario, semanal y mensual del nivel, pH y turbidez.', icon: <AppIcon.chart /> },
     { title: 'Sistema de alertas', description: 'Notificaciones inmediatas ante parámetros fuera de los rangos seguros.', icon: <AppIcon.notification /> },
     { title: 'Colaborativo', description: 'Colaboración con roles asignados y control de acceso por depósito.', icon: <AppIcon.team /> },
