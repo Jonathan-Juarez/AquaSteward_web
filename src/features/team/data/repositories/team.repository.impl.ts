@@ -11,4 +11,5 @@ export class TeamRepositoryImpl implements TeamRepository {
   getInvitations(): Promise<TeamInvitation[]> { return TeamDataSource.getInvitations(); }
   acceptInvitation(depositId: string): Promise<void> { return TeamDataSource.acceptInvitation(depositId); }
   rejectInvitation(depositId: string): Promise<void> { return TeamDataSource.rejectInvitation(depositId); }
+  leaveTeam(depositId: string): Promise<void> { return TeamDataSource.leaveTeam(depositId); }
 }

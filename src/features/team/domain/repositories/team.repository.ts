@@ -9,4 +9,5 @@ export interface TeamRepository {
   getInvitations(): Promise<TeamInvitation[]>;
   acceptInvitation(depositId: string): Promise<void>;
   rejectInvitation(depositId: string): Promise<void>;
+  leaveTeam(depositId: string): Promise<void>;
 }

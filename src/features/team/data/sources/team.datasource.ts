@@ -11,4 +11,5 @@ export const TeamDataSource = {
   getInvitations: (): Promise<TeamInvitation[]> => apiClient.get<TeamInvitation[]>('/api/team/invitations'),
   acceptInvitation: (depositId: string): Promise<void> => apiClient.put<void>(`/api/team/${depositId}/accept`, {}),
   rejectInvitation: (depositId: string): Promise<void> => apiClient.delete<void>(`/api/team/${depositId}/reject`),
+  leaveTeam: (depositId: string): Promise<void> => apiClient.delete<void>(`/api/team/${depositId}/leave`),
 };

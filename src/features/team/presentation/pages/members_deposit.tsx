@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ButtonFormat } from '../../../../core/components/button-format';
+import { DialogFormat } from '../../../../core/components/dialog-format';
 import { SnackBarFormat } from '../../../../core/components/snack-bar-format';
 import { TextFieldFormat } from '../../../../core/components/text-field-format';
 import { AppIcon } from '../../../../core/theme/app_icon';
@@ -26,6 +27,7 @@ export function MembersDeposit({ deposit }: { deposit: Deposit }) {
   const [showInvite, setShowInvite] = useState(false);
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<AssignableRole>('analyst');
+  const [targetRemoveId, setTargetRemoveId] = useState<string | null>(null);
   const canManage = deposit.role !== 'analyst';
   const myId = user?.id || (user as { _id?: string })?._id;
 
@@ -33,8 +35,6 @@ export function MembersDeposit({ deposit }: { deposit: Deposit }) {
     e.preventDefault();
     if (await inviteMember(email.trim(), role)) { setShowInvite(false); setEmail(''); }
   };
-
-  const handleRemove = (userId: string) => { if (window.confirm('¿Deseas remover este miembro del depósito?')) removeMember(userId); };
 
   return (
     <div>
@@ -78,13 +78,25 @@ export function MembersDeposit({ deposit }: { deposit: Deposit }) {
                       : canEditRow ? <RoleSelect value={m.role as AssignableRole} onChange={(r) => updateMemberRole(m.user_id, r)} />
                         : <span className={`status-badge ${isOwner ? 'status-online' : ''}`}>{ROLE_LABELS[m.role] || m.role}</span>}
                   </td>
-                  <td>{canEditRow ? <ButtonFormat variant="icon" onClick={() => handleRemove(m.user_id)} title={isAccepted ? 'Remover' : 'Cancelar invitación'}><AppIcon.delete /></ButtonFormat> : '—'}</td>
+                  <td>{canEditRow ? <ButtonFormat variant="icon" onClick={() => setTargetRemoveId(m.user_id)} title={isAccepted ? 'Remover' : 'Cancelar invitación'}><AppIcon.delete /></ButtonFormat> : '—'}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+
+      <DialogFormat
+        open={targetRemoveId !== null}
+        danger
+        title="Remover miembro"
+        message="¿Seguro que deseas remover a este colaborador del depósito?"
+        confirmLabel="Remover"
+        icon={<AppIcon.delete />}
+        isLoading={isLoading}
+        onConfirm={async () => { if (targetRemoveId) await removeMember(targetRemoveId); setTargetRemoveId(null); }}
+        onCancel={() => setTargetRemoveId(null)}
+      />
     </div>
   );
 }

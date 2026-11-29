@@ -89,6 +89,20 @@ export function useTeam(depositId = '') {
     }
   };
 
+  const leaveTeam = async () => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      await teamUseCases.leaveTeam(depositId);
+      return true;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Error al abandonar el depósito');
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   useEffect(() => {
     let isMounted = true;
     const req = depositId
@@ -100,5 +114,5 @@ export function useTeam(depositId = '') {
     return () => { isMounted = false; };
   }, [depositId]);
 
-  return { members, invitations, isLoading, error, getMembers, inviteMember, updateMemberRole, removeMember, respondInvitation };
+  return { members, invitations, isLoading, error, getMembers, inviteMember, updateMemberRole, removeMember, respondInvitation, leaveTeam };
 }

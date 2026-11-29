@@ -10,4 +10,5 @@ export const TeamUseCases = (repository: TeamRepository) => ({
   getInvitations: (): Promise<TeamInvitation[]> => repository.getInvitations(),
   acceptInvitation: (depositId: string): Promise<void> => repository.acceptInvitation(depositId),
   rejectInvitation: (depositId: string): Promise<void> => repository.rejectInvitation(depositId),
+  leaveTeam: (depositId: string): Promise<void> => repository.leaveTeam(depositId),
 });
