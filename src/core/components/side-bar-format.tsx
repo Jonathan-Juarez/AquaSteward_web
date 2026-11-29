@@ -22,6 +22,7 @@ export function SideBarFormat() {
   const navigate = useNavigate();
   const [showAlerts, setShowAlerts] = useState(false);
   const notificationState = useNotifications();
+  const unreadCount = notificationState.notifications.filter((n) => n.state === 'activa').length;
 
   // Cierra la ventana flotante al navegar o presionar Escape
   useEffect(() => { setShowAlerts(false); }, [location.pathname]);
@@ -52,7 +53,10 @@ export function SideBarFormat() {
         <nav className={styles.nav}>
           {mainItems.map(renderItem)}
           <button type="button" onClick={() => setShowAlerts((v) => !v)} className={`${styles.navItem} ${showAlerts ? styles.active : ''}`}>
-            <AppIcon.notification />
+            <span className={styles.iconWrap}>
+              <AppIcon.notification />
+              {unreadCount > 0 && <span className={styles.badge}>{unreadCount > 99 ? '99+' : unreadCount}</span>}
+            </span>
             <span className={styles.label}>Alertas</span>
           </button>
         </nav>

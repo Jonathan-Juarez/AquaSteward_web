@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ButtonFormat } from '../../../../core/components/button-format';
 import { ContainerFormat } from '../../../../core/components/container-format';
+import { DialogFormat } from '../../../../core/components/dialog-format';
 import { TabBarFormat } from '../../../../core/components/tab-bar-format';
 import { SnackBarFormat } from '../../../../core/components/snack-bar-format';
 import { AppIcon } from '../../../../core/theme/app_icon';
@@ -45,6 +46,7 @@ type NotificationPanelProps = ReturnType<typeof useNotifications>;
 export function NotificationPanel({ notifications, isLoading, error, markAsRead, deleteNotification, deleteAllNotifications }: NotificationPanelProps) {
   const { invitations, isLoading: isTeamLoading, error: teamError, respondInvitation } = useTeam();
   const [filter, setFilter] = useState<FilterId>('todas');
+  const [confirmClear, setConfirmClear] = useState(false);
   const [feedback, setFeedback] = useState('');
 
   const tabs = FILTERS.map((f) => {
@@ -62,7 +64,7 @@ export function NotificationPanel({ notifications, isLoading, error, markAsRead,
         <div><h3>Notificaciones</h3><p>Alertas recientes e invitaciones</p></div>
         <div className={styles.rowActions}>
           <ButtonFormat variant="icon" onClick={async () => { if (await markAsRead()) setFeedback('Todas marcadas como leídas.'); }} disabled={!notifications.some((n) => n.state === 'activa') || isLoading} title="Marcar todas leídas"><AppIcon.doneAll /></ButtonFormat>
-          <ButtonFormat variant="icon" onClick={async () => { if (window.confirm('¿Eliminar todas las notificaciones?') && await deleteAllNotifications()) setFeedback('Notificaciones eliminadas.'); }} disabled={notifications.length === 0 || isLoading} title="Eliminar todas"><AppIcon.delete /></ButtonFormat>
+          <ButtonFormat variant="icon" onClick={() => setConfirmClear(true)} disabled={notifications.length === 0 || isLoading} title="Eliminar todas"><AppIcon.delete /></ButtonFormat>
         </div>
       </div>
 
@@ -106,6 +108,18 @@ export function NotificationPanel({ notifications, isLoading, error, markAsRead,
           ))}
         </div>
       )}
+
+      <DialogFormat
+        open={confirmClear}
+        danger
+        title="Eliminar notificaciones"
+        message="¿Seguro que deseas eliminar todas las notificaciones recibidas?"
+        confirmLabel="Eliminar todas"
+        icon={<AppIcon.delete />}
+        isLoading={isLoading}
+        onConfirm={async () => { setConfirmClear(false); if (await deleteAllNotifications()) setFeedback('Notificaciones eliminadas.'); }}
+        onCancel={() => setConfirmClear(false)}
+      />
     </ContainerFormat>
   );
 }
