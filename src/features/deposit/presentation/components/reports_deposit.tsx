@@ -44,8 +44,13 @@ const svgToPng = (svg: SVGSVGElement): Promise<string> => new Promise((resolve) 
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(clone))}`;
 });
 
-// Dispara descarga de un Blob en el navegador
+// Dispara descarga de un Blob en el navegador y escapa celdas CSV contra inyección de fórmulas
 const saveBlob = (blob: Blob, name: string) => { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u); };
+const escapeCsv = (val: unknown) => {
+  const s = String(val ?? '');
+  const safe = /^[=+\-@]/.test(s) ? `'${s}` : s;
+  return `"${safe.replace(/"/g, '""')}"`;
+};
 
 // Sección de reportes con vista previa interactiva y exportación CSV
 export function ReportsDeposit({ deposit }: { deposit: Deposit }) {
@@ -91,7 +96,7 @@ export function ReportsDeposit({ deposit }: { deposit: Deposit }) {
   const handleDownloadPdf = async () => reportStats && charts && saveBlob(await pdf(<ReportPdfDocument deposit={deposit} stats={reportStats} charts={charts} options={options} dateRange={dateRange} />).toBlob(), `${fileName}.pdf`);
   const handleExportCsv = async () => {
     const rows = await exportReadings({ depositId, sensorTypes: CODES, filter: period });
-    if (rows?.length) saveBlob(new Blob([[Object.keys(rows[0]).join(','), ...rows.map((r) => Object.values(r).join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' }), `${fileName}.csv`);
+    if (rows?.length) saveBlob(new Blob([[Object.keys(rows[0]).map(escapeCsv).join(','), ...rows.map((r) => Object.values(r).map(escapeCsv).join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' }), `${fileName}.csv`);
   };
 
   return (
