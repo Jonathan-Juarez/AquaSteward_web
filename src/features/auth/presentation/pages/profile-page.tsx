@@ -70,7 +70,7 @@ export function ProfilePage() {
   };
 
   const accountItems = [
-    { label: 'Cambiar contraseña', icon: <AppIcon.lockKey />, onClick: () => navigate('/forgot-password') },
+    { label: 'Cambiar contraseña', icon: <AppIcon.lockKey />, onClick: () => navigate('/forgot-password', { state: { email: user?.email } }) },
     { label: 'Cerrar sesión', icon: <AppIcon.logout />, onClick: () => setConfirmAction('logout') },
     { label: 'Eliminar cuenta', icon: <AppIcon.deleteAccount />, onClick: () => setConfirmAction('delete') },
   ];

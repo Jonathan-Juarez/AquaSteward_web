@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ButtonFormat } from '../../../../core/components/button-format';
 import { ContainerFormat } from '../../../../core/components/container-format';
 import { SnackBarFormat } from '../../../../core/components/snack-bar-format';
@@ -10,8 +10,9 @@ import { useAuth } from '../hooks/useAuth';
 // Pantalla para solicitar la recuperación de contraseña enviando un código OTP
 export function ForgotPasswordPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { sendOtp, isLoading, error } = useAuth();
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState((location.state as { email?: string })?.email || "");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

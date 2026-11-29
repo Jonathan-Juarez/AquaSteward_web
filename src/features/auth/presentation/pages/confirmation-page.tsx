@@ -17,21 +17,23 @@ export function ConfirmationPage() {
 
   // Redirige al inicio de sesión si no hay correo en el estado de navegación
   useEffect(() => {
-  if (!state.email) { navigate("/signin", { replace: true }) }
-}, [state.email, navigate]);
+    if (!state.email) { navigate("/signin", { replace: true }) }
+  }, [state.email, navigate]);
 
-const updateDigit = (index: number, value: string) => {
-  const next = [...digits];
-  next[index] = value;
-  setDigits(next);
-};
+  const updateDigit = (index: number, value: string) => {
+    const next = [...digits];
+    next[index] = value;
+    setDigits(next);
+  };
 
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  if (await confirmOtp(digits.join(""), state)) {
-    navigate(state.flow === "reset_password" ? "/reset-password" : "/dashboard", { replace: true, state: { email: state.email } });
-  }
-};
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (await confirmOtp(digits.join(""), state)) {
+      navigate(state.flow === "reset_password" ? "/reset-password" : "/dashboard", { replace: true, state: { email: state.email } });
+    } else {
+      setDigits(["", "", "", ""]);
+    }
+  };
 
   return (
     <ContainerFormat isAuth>
@@ -54,7 +56,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
         <div className="form-footer">
           <p>¿No recibiste el código?</p>
-          <ButtonFormat type="button" variant="ghost" onClick={() => state.email && sendOtp(state.email, true)} disabled={isLoading}>Reenviar</ButtonFormat>
+          <ButtonFormat type="button" variant="ghost" onClick={() => { setDigits(["", "", "", ""]); if (state.email) sendOtp(state.email, true); }} disabled={isLoading}>Reenviar</ButtonFormat>
         </div>
       </form >
     </ContainerFormat >
