@@ -1,8 +1,24 @@
-/* Cuadrícula de Inicio */
+/* Cuadrícula de Inicio adaptable al alto disponible */
+.dashboardPage {
+  display: flex;
+  flex-direction: column;
+}
+
 .dashboardGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
+  flex: 1;
+}
+
+.historyCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.chartWrap {
+  flex: 1;
+  min-height: 160px;
 }
 
 /* Fila de controles superior */
@@ -28,97 +44,47 @@
   gap: 20px;
 }
 
-/* Distribución de la tarjeta de métricas responsiva */
-.metricsDisplay {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.chartSkeleton {
   width: 100%;
   height: 100%;
+  min-height: 160px;
 }
 
-.statusHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.skCardTitle {
+  width: 170px;
+  height: 20px;
+}
+
+.skGroupTitle {
+  width: 110px;
+  height: 14px;
+}
+
+.skLabel {
+  width: 90px;
+  height: 14px;
+}
+
+.skValue {
+  width: 64px;
+  height: 14px;
+}
+
+.skTabs {
+  width: 156px;
+  height: 32px;
+}
+
+.skMap {
   width: 100%;
+  min-height: 180px;
+  flex: 1;
 }
 
-.tankColumn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.parametersGroup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  width: 100%;
-}
-
-/* Tablet (>= 600px): 2 columnas con parámetros alineados verticalmente */
-@media (min-width: 600px) {
-  .metricsDisplay {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-      "header header"
-      "tank params";
-    gap: 16px 28px;
-    align-items: center;
-  }
-
-  .statusHeader {
-    grid-area: header;
-  }
-
-  .tankColumn {
-    grid-area: tank;
-    height: 100%;
-  }
-
-  .parametersGroup {
-    grid-area: params;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 18px;
-    height: 100%;
-  }
-}
-
-.parameterItem {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.parameterItem p {
-  font-size: 13px;
-}
-
-.parameterIconBox {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-accent-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.chartContainerLoading {
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 270px;
-  display: flex;
+.skCoords {
+  width: 140px;
+  height: 14px;
+  margin-inline: auto;
 }
 
 /* Bloques de información limpia sin exceso de líneas divisorias */
@@ -148,24 +114,35 @@
 
 /* Breakpoint Desktop */
 @media (min-width: 960px) {
+  .dashboardPage {
+    height: calc(100vh - 40px);
+    min-height: 0;
+  }
+
   .topBar {
     flex-direction: row;
     align-items: center;
-  }
-
-  .parametersGroup {
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
+    margin-bottom: 14px;
   }
 
   .overviewRow {
     grid-template-columns: 1fr 1fr;
   }
 
+  .dashboardGrid {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 16px;
+    min-height: 0;
+  }
+
   .detailsRow {
     grid-template-columns: 1.4fr 0.6fr;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .historyCard {
+    min-height: 0;
+    height: 100%;
   }
 }
