@@ -19,10 +19,27 @@
   background-color: var(--color-container-contrast);
 }
 
+/* Giro 3D visible para tarjetas de autenticación al cambiar de pantalla */
+@keyframes authCardTurn {
+  0% {
+    opacity: 0.2;
+    transform: perspective(1100px) rotateY(-72deg) scale(0.95);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) rotateY(0deg) scale(1);
+  }
+}
+
 /* Diseño estándar para formularios de autenticación */
 .auth {
   max-width: 440px;
   margin: 20px auto;
+  animation: authCardTurn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
 }
 
 @media (min-width: 700px) {
