@@ -1,0 +1,134 @@
+/* Tarjeta reutilizable de estado actual del depósito */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  flex-shrink: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+/* Ancho fijo para que todos los tanques midan exactamente igual */
+.tankBox {
+  width: 148px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.paramsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.paramItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.paramIconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.paramText {
+  min-width: 0;
+}
+
+.paramValue {
+  white-space: nowrap;
+  font-size: var(--fs-md);
+}
+
+.paramLabel {
+  font-size: var(--fs-xs);
+}
+
+@media (min-width: 400px) {
+  .body {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 960px) {
+  .dashboardBody .tankBox {
+    width: 180px;
+  }
+
+  .dashboardBody .paramsGroup {
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+/* Placeholders internos fieles al contenido de la tarjeta */
+.skTitle {
+  width: 130px;
+  height: 20px;
+}
+
+.skBadge {
+  width: 72px;
+  height: 22px;
+}
+
+.skTank {
+  width: 112px;
+  height: 126px;
+  border-radius: 14px;
+}
+
+.skParamLines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skValue {
+  width: 76px;
+  height: 16px;
+}
+
+.skLabel {
+  width: 56px;
+  height: 12px;
+}
