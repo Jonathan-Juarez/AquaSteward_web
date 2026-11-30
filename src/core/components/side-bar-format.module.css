@@ -11,6 +11,8 @@
   margin: 12px 0 12px 12px;
   height: calc(100vh - 24px);
   box-sizing: border-box;
+  position: relative;
+  z-index: 1050;
 }
 
 /* Marca o logo superior en el sidebar */

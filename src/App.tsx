@@ -1,30 +1,44 @@
-import { HashRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
-import { SideBarFormat } from './core/components/side-bar-format';
+import { lazy, Suspense } from 'react';
+import { HashRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { SiteHeader } from './core/components/site-header';
 import { useAuth } from './features/auth/presentation/hooks/useAuth';
-import { ConfirmationPage } from './features/auth/presentation/pages/confirmation-page';
-import { ForgotPasswordPage } from './features/auth/presentation/pages/forgot-password-page';
 import { LandingPage } from './features/auth/presentation/pages/landing-page';
-import { ProfilePage } from './features/auth/presentation/pages/profile-page';
-import { ResetPasswordPage } from './features/auth/presentation/pages/reset-password-page';
-import { SignInPage } from './features/auth/presentation/pages/signin-page';
-import { SignUpPage } from './features/auth/presentation/pages/signup-page';
-import { DashboardPage } from './features/deposit/presentation/pages/dashboard-page';
-import { DepositPage } from './features/deposit/presentation/pages/deposit-page';
-import { AddDepositPage } from './features/deposit/presentation/pages/add_deposit-page';
-import { PrivacyPage } from './features/support/presentation/pages/privacy-page';
-import { SupportPage } from './features/support/presentation/pages/support-page';
 import './App.css';
-import DetailsDepositPage from './features/deposit/presentation/pages/details_deposit-page';
+
+// Carga diferida por ruta y layout privado para mantener la landing ligera
+const SideBarFormat = lazy(() => import('./core/components/side-bar-format').then((m) => ({ default: m.SideBarFormat })));
+const ConfirmationPage = lazy(() => import('./features/auth/presentation/pages/confirmation-page').then((m) => ({ default: m.ConfirmationPage })));
+const ForgotPasswordPage = lazy(() => import('./features/auth/presentation/pages/forgot-password-page').then((m) => ({ default: m.ForgotPasswordPage })));
+const ProfilePage = lazy(() => import('./features/auth/presentation/pages/profile-page').then((m) => ({ default: m.ProfilePage })));
+const ResetPasswordPage = lazy(() => import('./features/auth/presentation/pages/reset-password-page').then((m) => ({ default: m.ResetPasswordPage })));
+const SignInPage = lazy(() => import('./features/auth/presentation/pages/signin-page').then((m) => ({ default: m.SignInPage })));
+const SignUpPage = lazy(() => import('./features/auth/presentation/pages/signup-page').then((m) => ({ default: m.SignUpPage })));
+const DashboardPage = lazy(() => import('./features/deposit/presentation/pages/dashboard-page').then((m) => ({ default: m.DashboardPage })));
+const DepositPage = lazy(() => import('./features/deposit/presentation/pages/deposit-page').then((m) => ({ default: m.DepositPage })));
+const AddDepositPage = lazy(() => import('./features/deposit/presentation/pages/add_deposit-page').then((m) => ({ default: m.AddDepositPage })));
+const DetailsDepositPage = lazy(() => import('./features/deposit/presentation/pages/details_deposit-page'));
+const PrivacyPage = lazy(() => import('./features/support/presentation/pages/privacy-page').then((m) => ({ default: m.PrivacyPage })));
+const SupportPage = lazy(() => import('./features/support/presentation/pages/support-page').then((m) => ({ default: m.SupportPage })));
+
+const RouteFallback = () => <div className="route-loader" aria-label="Cargando vista"><span /><span /><span /></div>;
+
+function AnimatedOutlet() {
+  const { pathname } = useLocation();
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <div key={pathname} className="page-enter">
+        <Outlet />
+      </div>
+    </Suspense>
+  );
+}
 
 // Layout público (Landing y Auth) con cabecera superior
 function PublicLayout() {
   return (
     <div className="app-shell">
       <SiteHeader />
-      <main className="page-content">
-        <Outlet />
-      </main>
+      <main className="page-content"><AnimatedOutlet /></main>
     </div>
   );
 }
@@ -42,10 +56,8 @@ function AppLayout() {
 
   return (
     <div className="app-dashboard-shell">
-      <SideBarFormat />
-      <main className="dashboard-content">
-        <Outlet />
-      </main>
+      <Suspense fallback={null}><SideBarFormat /></Suspense>
+      <main className="dashboard-content"><AnimatedOutlet /></main>
     </div>
   );
 }

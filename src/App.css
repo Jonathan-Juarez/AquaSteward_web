@@ -28,10 +28,21 @@
 
 .dashboard-content {
   flex: 1;
-  padding: 20px;
+  padding: 20px 20px 0 20px;
   overflow-y: auto;
   height: 100vh;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-content::after {
+  content: '';
+  display: block;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 /* Adaptación para pantallas móviles */
@@ -43,7 +54,10 @@
   .dashboard-content {
     height: auto;
     min-height: 100vh;
-    padding: 16px;
-    padding-bottom: 80px;
+    padding: 16px 16px 80px 16px;
+  }
+
+  .dashboard-content::after {
+    display: none;
   }
 }

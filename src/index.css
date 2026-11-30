@@ -86,290 +86,344 @@ img {
 }
 
 
-  /* Oculta cualquier elemento HTML inyectado fuera del contenedor raíz */
-  html>*:not(head):not(body),
-  body>*:not(#root):not(script) {
-    display: none !important;
-  }
+/* Oculta cualquier elemento HTML inyectado fuera del contenedor raíz */
+html>*:not(head):not(body),
+body>*:not(#root):not(script) {
+  display: none !important;
+}
 
-  /* Tipografía general */
+/* Tipografía general */
 
-  /* Centra textos y separa las secciones. */
-  .section-center {
-    padding-top: 50px;
-    padding-bottom: 20px;
-    text-align: center;
-  }
+/* Centra textos y separa las secciones. */
+.section-center {
+  padding-top: 50px;
+  padding-bottom: 20px;
+  text-align: center;
+}
 
-  .text-center {
-    text-align: center;
-  }
+.text-center {
+  text-align: center;
+}
 
-  /* Notas inferiores */
-  .footerNote {
-    margin-top: 24px;
-    font-size: 12px;
-    color: var(--color-text-secondary);
-    line-height: 1.5;
-  }
-
-
-  /* Landing, el tamaño más grande con escala fluida */
-  h1 {
-    font-family: var(--font-display);
-    color: var(--color-text-primary);
-    font-size: clamp(32px, 5vw, 56px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin: 8px 0 14px;
-    line-height: 1.15;
-  }
-
-  /* Títulos */
-  h2 {
-    font-family: var(--font-display);
-    color: var(--color-text-primary);
-    font-size: clamp(24px, 3.2vw, 34px);
-    letter-spacing: -0.02em;
-    font-weight: 700;
-  }
-
-  /* Subtítulos */
-  h3 {
-    font-family: var(--font-display);
-    color: var(--color-text-primary);
-    font-size: 18px;
-    letter-spacing: -0.01em;
-    font-weight: 600;
-  }
-
-  h4 {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--color-text-primary);
-  }
-
-  /* Para textos del cuerpo consistentes en toda la app */
-  p {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--color-text-secondary);
-  }
-
-  h3+p,
-  h4+p {
-    margin-top: 6px;
-  }
+/* Notas inferiores */
+.footerNote {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
 
 
-  /* Encabezado estándar para páginas del panel interno */
-  .page-header {
-    margin-bottom: 24px;
-  }
+/* Landing, el tamaño más grande con escala fluida */
+h1 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 8px 0 14px;
+  line-height: 1.15;
+}
 
-  .page-header h2 {
-    font-size: 28px;
-    margin-bottom: 4px;
-  }
+/* Títulos */
+h2 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-size: clamp(24px, 3.2vw, 34px);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
 
-  .page-header p {
-    font-size: 14px;
-    color: var(--color-text-secondary);
-  }
+/* Subtítulos */
+h3 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
 
-  /* Indicador de estado (Badge) para dispositivos y conexiones */
-  .status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 4px 10px;
-    border-radius: var(--radius-sm);
-    background-color: var(--color-accent-light);
-  }
+h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
 
-  .status-online {
-    color: var(--color-success);
-  }
+/* Para textos del cuerpo consistentes en toda la app */
+p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
 
-  .status-offline {
-    color: var(--color-text-secondary);
-    background-color: var(--color-container-contrast);
-  }
-
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: currentColor;
-  }
-
-  /* Utilidades globales de distribución y alineación */
-  .row-between {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .row-gap {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
+h3+p,
+h4+p {
+  margin-top: 6px;
+}
 
 
-  .col-gap {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
+/* Encabezado estándar para páginas del panel interno */
+.page-header {
+  margin-bottom: 24px;
+}
 
-  /* Formularios de autenticación */
-  .form-header {
-    margin-bottom: 24px;
-    text-align: center;
-  }
+.page-header h2 {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
 
-  .form-header h2 {
-    font-size: 26px;
-    margin-bottom: 4px;
-  }
+.page-header p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
 
-  .form-content {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
+/* Indicador de estado (Badge) para dispositivos y conexiones */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-light);
+}
 
-  .form-content-horizontal {
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-  }
+.status-online {
+  color: var(--color-success);
+}
 
-  .form-footer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 12px;
-    gap: 8px;
-  }
+.status-offline {
+  color: var(--color-text-secondary);
+  background-color: var(--color-container-contrast);
+}
 
-  /* Tablas estándar de la aplicación */
-  .table-container {
-    width: 100%;
-    overflow-x: auto;
-  }
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
 
-  .app-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-  }
+/* Utilidades globales de distribución y alineación */
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-  .app-table th {
-    padding: 12px 16px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--color-text-secondary);
-    border-bottom: 1px solid var(--color-border);
-    white-space: nowrap;
-  }
+.row-gap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
 
-  .app-table td {
-    padding: 16px;
-    font-size: 14px;
-    color: var(--color-text-primary);
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-  }
 
-  .app-table th:first-child,
-  .app-table td:first-child {
-    padding-left: 0;
-  }
+.col-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-  .app-table th:last-child,
-  .app-table td:last-child {
-    padding-right: 0;
-  }
+/* Formularios de autenticación */
+.form-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
 
-  .table-empty {
-    padding: 40px 16px;
-    text-align: center;
-    color: var(--color-text-secondary);
-    font-size: 14px;
-  }
+.form-header h2 {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
 
-  .table-header-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
-  .table-header-actions p {
-    font-size: 14px;
-    color: var(--color-text-secondary);
-  }
+.form-content-horizontal {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
 
-  .row-end {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+.form-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  gap: 8px;
+}
 
-  .mb-20 {
-    margin-bottom: 20px;
-  }
+/* Tablas estándar de la aplicación */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
 
-  .mb-24 {
-    margin-bottom: 24px;
-  }
+.app-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
 
-  .mb-0 {
-    margin-bottom: 0;
-  }
+.app-table th {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
 
-  .font-semibold {
-    font-weight: 600;
-  }
+.app-table td {
+  padding: 16px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
 
-  .app-select {
-    padding: 8px 12px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-container);
-    color: var(--color-text-primary);
-    font-size: 14px;
-    outline: none;
-  }
+.app-table th:first-child,
+.app-table td:first-child {
+  padding-left: 0;
+}
 
-  .app-select:focus {
-    border-color: var(--color-border-focus);
-  }
+.app-table th:last-child,
+.app-table td:last-child {
+  padding-right: 0;
+}
 
-  .checkbox-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    cursor: pointer;
-    user-select: none;
-    accent-color: var(--color-accent);
-  }
+.table-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
 
-  .chart-tooltip {
-    background-color: var(--color-container) !important;
-    border: 1px solid var(--color-border) !important;
-    border-radius: var(--radius-md) !important;
-    color: var(--color-text-primary) !important;
-  }
+.table-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.table-header-actions p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.row-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mb-24 {
+  margin-bottom: 24px;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.app-select {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-container);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.app-select:focus {
+  border-color: var(--color-border-focus);
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  accent-color: var(--color-accent);
+}
+
+.chart-tooltip {
+  background-color: var(--color-container) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* Transición suave entre pantallas y placeholders skeleton */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  animation: pageEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.85; }
+}
+
+.skeleton-box {
+  background-color: var(--color-container-contrast);
+  border-radius: var(--radius-md);
+  animation: skeletonPulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-pill {
+  background-color: var(--color-container-contrast);
+  border-radius: 999px;
+  animation: skeletonPulse 1.4s ease-in-out infinite;
+}
+
+.route-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 45vh;
+}
+
+.route-loader span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  animation: skeletonPulse 1s ease-in-out infinite;
+}
+
+.route-loader span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.route-loader span:nth-child(3) {
+  animation-delay: 0.3s;
+}
