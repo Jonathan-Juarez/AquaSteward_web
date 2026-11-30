@@ -65,10 +65,11 @@ export function DetailsDepositPage() {
         <ContainerFormat variant="primary"><div className="table-empty"><p>No se encontró el depósito solicitado.</p></div></ContainerFormat>
       ) : activeTab === 'configuracion' ? (
         <ConfigDeposit key={deposit.id || deposit._id} deposit={deposit} isLoading={isLoading} error={error} onSave={updateDeposit} />
+      ) : activeTab === 'reportes' ? (
+        <ReportsDeposit deposit={deposit} />
       ) : (
         <ContainerFormat variant="primary">
           {activeTab === 'miembros' && <MembersDeposit deposit={deposit} />}
-          {activeTab === 'reportes' && <ReportsDeposit deposit={deposit} />}
           {activeTab === 'kit_vinculado' && <LinkedKitDeposit deposit={deposit} />}
         </ContainerFormat>
       )}

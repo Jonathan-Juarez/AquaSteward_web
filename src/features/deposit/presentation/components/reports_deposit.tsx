@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PDFViewer, pdf } from '@react-pdf/renderer';
 import { AreaChartFormat } from '../../../../core/components/area-chart-format';
 import { ButtonFormat } from '../../../../core/components/button-format';
+import { ContainerFormat } from '../../../../core/components/container-format';
 import { SnackBarFormat } from '../../../../core/components/snack-bar-format';
 import { AppIcon } from '../../../../core/theme/app_icon';
 import type { Reading } from '../../../reading/domain/entities/reading.entity';
@@ -100,14 +101,7 @@ export function ReportsDeposit({ deposit }: { deposit: Deposit }) {
   };
 
   return (
-    <div className="col-gap">
-      <div>
-        <h3>Reportes de {deposit.name}</h3>
-        <p>Selecciona el periodo y los apartados del PDF.</p>
-      </div>
-
-      {error && <SnackBarFormat message={error} type="error" />}
-
+    <div className={styles.reportLayout}>
       {/* Renderizado de gráficos de origen para captura a PNG */}
       {series && (
         <div ref={chartsRef} className={styles.chartsSource}>
@@ -119,38 +113,45 @@ export function ReportsDeposit({ deposit }: { deposit: Deposit }) {
         </div>
       )}
 
-      <div className={styles.reportLayout}>
-        <div className="col-gap">
-          <div className="col-gap">
-            <p className="font-semibold">Periodo del reporte</p>
-            <select value={period} onChange={(e) => setPeriod(e.target.value as SensorFilter)} className="app-select">{PERIOD_TABS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select>
-          </div>
-
-          <div className="col-gap">
-            <p className="font-semibold">Métricas y visualización</p>
-            {SECTIONS.map((sec) => (
-              <label key={sec.key} className="checkbox-label"><input type="checkbox" checked={options[sec.key]} onChange={(e) => setOption(sec.key, e.target.checked)} /> <span><strong>{sec.label}</strong><p>{sec.description}</p></span></label>
-            ))}
-          </div>
-
-          {options.events && (
-            <div className="col-gap">
-              <p className="font-semibold">Cantidad de eventos críticos</p>
-              <select value={options.limit} onChange={(e) => setOption('limit', Number(e.target.value))} className="app-select">{EVENT_LIMITS.map((n) => <option key={n} value={n}>{n}</option>)}</select>
-            </div>
-          )}
-
-          <div className="col-gap">
-            <ButtonFormat variant="primary" onClick={handleDownloadPdf} disabled={!reportStats || !charts}><AppIcon.pdf /> Descargar PDF</ButtonFormat>
-            <ButtonFormat variant="secondary" onClick={handleExportCsv}><AppIcon.csv /> Exportar CSV</ButtonFormat>
-          </div>
+      <ContainerFormat variant="primary" className={styles.controlsCard}>
+        <div>
+          <h3>Reportes de {deposit.name}</h3>
+          <p>Selecciona el periodo y los apartados del PDF.</p>
         </div>
 
-        {/* Visor interactivo del documento PDF */}
-        {isLoading || !reportStats || !charts ? <div className="table-empty"><p>{isLoading || !charts ? 'Generando vista previa...' : 'No hay datos para el periodo.'}</p></div> : (
-          <PDFViewer className={styles.pdfViewer} showToolbar><ReportPdfDocument deposit={deposit} stats={reportStats} charts={charts} options={options} dateRange={dateRange} /></PDFViewer>
+        {error && <SnackBarFormat message={error} type="error" />}
+
+        <div className="col-gap">
+          <p className="font-semibold">Periodo del reporte</p>
+          <select value={period} onChange={(e) => setPeriod(e.target.value as SensorFilter)} className="app-select">{PERIOD_TABS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select>
+        </div>
+
+        <div className="col-gap">
+          <p className="font-semibold">Métricas y visualización</p>
+          {SECTIONS.map((sec) => (
+            <label key={sec.key} className="checkbox-label"><input type="checkbox" checked={options[sec.key]} onChange={(e) => setOption(sec.key, e.target.checked)} /> <span><strong>{sec.label}</strong><p>{sec.description}</p></span></label>
+          ))}
+        </div>
+
+        {options.events && (
+          <div className="col-gap">
+            <p className="font-semibold">Cantidad de eventos críticos</p>
+            <select value={options.limit} onChange={(e) => setOption('limit', Number(e.target.value))} className="app-select">{EVENT_LIMITS.map((n) => <option key={n} value={n}>{n}</option>)}</select>
+          </div>
         )}
-      </div>
+
+        <div className={`col-gap ${styles.actionsGroup}`}>
+          <ButtonFormat variant="primary" onClick={handleDownloadPdf} disabled={!reportStats || !charts}><AppIcon.pdf /> Descargar PDF</ButtonFormat>
+          <ButtonFormat variant="secondary" onClick={handleExportCsv}><AppIcon.csv /> Exportar CSV</ButtonFormat>
+        </div>
+      </ContainerFormat>
+
+      {/* Visor interactivo del documento PDF */}
+      {isLoading || !reportStats || !charts ? (
+        <ContainerFormat variant="primary" className={styles.previewPlaceholder}><p className="table-empty">{isLoading || !charts ? 'Generando vista previa...' : 'No hay datos para el periodo.'}</p></ContainerFormat>
+      ) : (
+        <PDFViewer className={styles.pdfViewer} showToolbar><ReportPdfDocument deposit={deposit} stats={reportStats} charts={charts} options={options} dateRange={dateRange} /></PDFViewer>
+      )}
     </div>
   );
 }
